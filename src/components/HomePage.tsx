@@ -9,7 +9,7 @@ import CloudDownload from './CloudDownload';
 import ScreenshotGallery from './ScreenshotGallery';
 import BlurText from './effects/BlurText';
 import SplashCursor from './effects/SplashCursor';
-import Lanyard from './effects/Lanyard';
+import GitHubCard from './GitHubCard';
 import ChinaUserTip from './ChinaUserTip';
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.webp';
@@ -366,17 +366,20 @@ const HomePage = () => {
           <ScreenshotGallery />
         </motion.div>
 
-        {/* Lanyard Discord Status */}
+        {/* GitHub Cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.0 }}
-          className="mt-16 max-w-md mx-auto"
+          className="mt-16 max-w-2xl mx-auto"
         >
           <h2 className="text-2xl font-bold mb-6 text-center">
-            <span className="text-gradient">开发者状态</span>
+            <span className="text-gradient">关于开发者</span>
           </h2>
-          <Lanyard userId="514106760299151372" />
+          <div className="space-y-4">
+            <GitHubCard type="org" username="trustdev-org" />
+            <GitHubCard type="user" username="tap6" />
+          </div>
         </motion.div>
 
         {/* Footer */}
